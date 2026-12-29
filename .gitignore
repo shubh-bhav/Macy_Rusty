@@ -10,4 +10,7 @@ coverage/
 windows-rust-app/target/
 windows-rust-app/dist/
 windows-rust-app/macrust-config.json
+src-tauri/target/
+src-tauri/gen/
+
 

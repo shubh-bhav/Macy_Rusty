@@ -58,6 +58,13 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.tauri-transparent,
+html.tauri-transparent body,
+html.tauri-transparent #root {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
 .dark body {
   letter-spacing: 0.01em;
 }

@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Platform: Windows 10" src="https://img.shields.io/badge/Platform-Windows%2010%20(64--bit)-0078D4?style=flat-square" />
-  <img alt="Built with Rust" src="https://img.shields.io/badge/Native%20App-Rust%20(eframe%20%2F%20egui)-DEA584?style=flat-square&logo=rust&logoColor=white" />
+  <img alt="Built with Rust" src="https://img.shields.io/badge/Native%20App-Rust%20%2B%20Tauri%20v2-DEA584?style=flat-square&logo=rust&logoColor=white" />
   <img alt="WinRust Companion" src="https://img.shields.io/badge/Companion-WinRust-2563EB?style=flat-square" />
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-16A34A?style=flat-square" />
 </p>
@@ -20,9 +20,9 @@
 Windows 10's built-in shell (`explorer.exe`) and taskbar can sometimes crash or restart unexpectedly. Tools like **WinRust** replace the shell for speed and stability — **MacRust Desk** brings the calm, modern macOS-style polish on top:
 
 - **Safe by design:** Runs as a lightweight companion app alongside WinRust — never replaces or modifies `explorer.exe`.
-- **Fast & light:** The native Windows app is written in **Rust** (`eframe` / `egui` with OpenGL/glow) so it stays tiny on RAM and CPU.
-- **No coding required:** GitHub Actions automatically compiles both a ready-to-install **`MacRust-Desk-Setup.exe`** and a portable **`macrust-desk.exe`** right in the cloud.
-- **One-click exit:** Click **Exit** on the right side of the top bar anytime (or run `STOP-MACRUST.bat`) to close it cleanly.
+- **Exact preview look:** Powered by **Rust + Tauri v2** (native Microsoft WebView2) so every frosted glass bar, glowing icon, Start menu, Dynamic Island pill, and animation on Windows 10 looks identical to the preview.
+- **No coding required:** GitHub Actions automatically compiles both a ready-to-install **`MacRust Desk_0.2.0_x64-setup.exe`** and a portable **`macrust-desk.exe`** right in the cloud.
+- **One-click startup & exit:** Toggle **Start with Windows** right inside Settings, and click **Exit MacRust safely** in the top-left **MacRust** menu anytime.
 
 ---
 
@@ -71,9 +71,10 @@ This repository holds two clean pieces:
 
 | Folder | What it is |
 | --- | --- |
-| `windows-rust-app/` | **Real Windows 10 Rust desktop app (`v0.1.0`)** — top menu bar, centered dynamic island pill, 5-second animated alerts, focus timer, floating zoom dock, Start launcher, Quick Search + calculator, live Clipboard History, Notes, Auto Light/Dark (reads Windows 10 registry), 6 themes, and persistent settings (`macrust-config.json`). |
-| `src/` | **Interactive Browser Preview** — React + TypeScript sandbox used to design, test, and refine the look, Genie Warp minimize/restore physics, folder stacks, hot corners, smart dock auto-hide, and one-click `.zip` starter download before porting each feature into Rust. |
-| `.github/workflows/` | **Automatic Windows `.exe` builder** — compiles the Rust binary and Inno Setup installer (`MacRust-Desk-Setup.exe`) in the cloud on `windows-latest`. |
+| `src-tauri/` | **Real Windows 10 Rust + Tauri v2 App (`v0.2.0`)** — renders the exact frosted-glass preview UI transparently over Windows 10 using native WebView2, plus Rust commands for real Windows Light/Dark theme sync, launching apps, live Clipboard History, dynamic window resizing, **Start with Windows**, and safe exit. |
+| `src/` | **Shared macOS-Style UI & Browser Preview** — powers both the live browser sandbox (`App.tsx`) and the transparent Windows 10 overlay bars (`?mode=topbar` / `?mode=dock`). |
+| `.github/workflows/` | **Automatic Windows `.exe` builder** — compiles the Tauri v2 NSIS installer (`MacRust-Desk-Setup-Installer`) and portable `.exe` in the cloud on `windows-latest`. |
+| `windows-rust-app/` | Legacy bare `egui` prototype (`v0.1.0`) kept for reference. |
 
 ---
 

@@ -4,7 +4,11 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'windows-rust-app/**'
+      - 'src/**'
+      - 'src-tauri/**'
+      - 'index.html'
+      - 'package.json'
+      - 'vite.config.ts'
       - '.github/workflows/build-windows-exe.yml'
   workflow_dispatch:
 
@@ -13,12 +17,17 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build MacRust Desk (.exe & Installer)
+    name: Build MacRust Desk v0.2 (.exe Installer)
     runs-on: windows-latest
 
     steps:
       - name: Download project files
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -26,41 +35,24 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: windows-rust-app
+          workspaces: src-tauri
 
-      - name: Build lightweight Windows 10 executable
-        working-directory: windows-rust-app
-        run: cargo build --release
+      - name: Install frontend dependencies
+        run: npm install
 
-      - name: Prepare portable folder
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path portable | Out-Null
-          Copy-Item "windows-rust-app/target/release/macrust-desk.exe" "portable/"
-          Copy-Item "windows-rust-app/STOP-MACRUST.bat" "portable/"
-          Copy-Item "windows-rust-app/README-FIRST.txt" "portable/"
+      - name: Build MacRust Desk (Tauri v2 + Rust + exact preview UI)
+        run: npx --yes @tauri-apps/cli@2 build --bundles nsis
 
-      - name: Upload portable app (.exe)
-        uses: actions/upload-artifact@v4
-        with:
-          name: MacRust-Desk-Portable
-          path: portable/
-          if-no-files-found: error
-
-      - name: Build Windows Setup Installer (.exe)
-        shell: pwsh
-        working-directory: windows-rust-app
-        run: |
-          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) {
-            choco install innosetup -y --no-progress
-            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          }
-          & $iscc installer.iss
-
-      - name: Upload Windows Setup Installer (MacRust-Desk-Setup.exe)
+      - name: Upload Windows Setup Installer (NSIS .exe)
         uses: actions/upload-artifact@v4
         with:
           name: MacRust-Desk-Setup-Installer
-          path: windows-rust-app/dist/MacRust-Desk-Setup.exe
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+
+      - name: Upload portable executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacRust-Desk-Portable-Exe
+          path: src-tauri/target/release/macrust-desk.exe
           if-no-files-found: error

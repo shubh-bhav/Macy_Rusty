@@ -51,6 +51,7 @@ interface TopMenuBarProps {
   onToggleThemeQuick: () => void;
   onMinimizeAll: () => void;
   onDownloadRustApp: () => void;
+  isNativeApp?: boolean;
 }
 
 type OpenMenu = 'brand' | 'file' | 'view' | null;
@@ -94,6 +95,7 @@ export function TopMenuBar({
   onToggleThemeQuick,
   onMinimizeAll,
   onDownloadRustApp,
+  isNativeApp = false,
 }: TopMenuBarProps) {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -194,22 +196,32 @@ export function TopMenuBar({
               <span>Open Task Manager</span>
             </button>
             <div className="my-1 border-t border-slate-900/10 dark:border-white/10" />
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => runAction(onDownloadRustApp)}
-              className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left font-medium text-blue-700 hover:bg-blue-600 hover:text-white dark:text-blue-300"
-            >
-              <span>Download Windows 10 App</span>
-            </button>
-            <div className="my-1 border-t border-slate-900/10 dark:border-white/10" />
+            {!isNativeApp && (
+              <>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => runAction(onDownloadRustApp)}
+                  className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left font-medium text-blue-700 hover:bg-blue-600 hover:text-white dark:text-blue-300"
+                >
+                  <span>Download Windows 10 App</span>
+                </button>
+                <div className="my-1 border-t border-slate-900/10 dark:border-white/10" />
+              </>
+            )}
             <button
               type="button"
               role="menuitem"
               onClick={() => runAction(onToggleClassicTaskbar)}
               className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left font-medium hover:bg-blue-600 hover:text-white"
             >
-              <span>{settings.classicTaskbar ? 'Switch to macOS layout' : 'Restore classic taskbar'}</span>
+              <span>
+                {isNativeApp
+                  ? 'Exit MacRust safely'
+                  : settings.classicTaskbar
+                  ? 'Switch to macOS layout'
+                  : 'Restore classic taskbar'}
+              </span>
             </button>
           </div>
         )}

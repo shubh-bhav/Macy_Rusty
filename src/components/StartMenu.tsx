@@ -72,7 +72,7 @@ export function StartMenu({
       <section
         role="dialog"
         aria-label="Start Menu"
-        className="glass-popover animate-start-menu fixed bottom-[88px] left-1/2 z-50 flex max-h-[calc(100vh-140px)] w-[min(620px,calc(100vw-24px))] -translate-x-1/2 flex-col overflow-hidden rounded-3xl text-slate-900 dark:text-slate-100"
+        className="glass-popover animate-start-menu fixed bottom-[88px] left-1/2 z-50 flex max-h-[calc(100vh-104px)] w-[min(620px,calc(100vw-24px))] -translate-x-1/2 flex-col overflow-hidden rounded-3xl text-slate-900 dark:text-slate-100"
       >
         {/* Search bar */}
         <div className="border-b border-slate-900/8 p-4 pb-3.5 dark:border-white/10">
