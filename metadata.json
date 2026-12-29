@@ -1,0 +1,6 @@
+{
+  "name": "MacRust Desk",
+  "description": "Interactive macOS-inspired desktop shell preview for Windows 10 and WinRust with a top menu bar, dynamic pill, floating zoom dock, quick search, and clipboard history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

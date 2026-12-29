@@ -1,0 +1,66 @@
+name: Build Windows 10 App (.exe)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'windows-rust-app/**'
+      - '.github/workflows/build-windows-exe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build MacRust Desk (.exe & Installer)
+    runs-on: windows-latest
+
+    steps:
+      - name: Download project files
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: windows-rust-app
+
+      - name: Build lightweight Windows 10 executable
+        working-directory: windows-rust-app
+        run: cargo build --release
+
+      - name: Prepare portable folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path portable | Out-Null
+          Copy-Item "windows-rust-app/target/release/macrust-desk.exe" "portable/"
+          Copy-Item "windows-rust-app/STOP-MACRUST.bat" "portable/"
+          Copy-Item "windows-rust-app/README-FIRST.txt" "portable/"
+
+      - name: Upload portable app (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacRust-Desk-Portable
+          path: portable/
+          if-no-files-found: error
+
+      - name: Build Windows Setup Installer (.exe)
+        shell: pwsh
+        working-directory: windows-rust-app
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc installer.iss
+
+      - name: Upload Windows Setup Installer (MacRust-Desk-Setup.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacRust-Desk-Setup-Installer
+          path: windows-rust-app/dist/MacRust-Desk-Setup.exe
+          if-no-files-found: error
