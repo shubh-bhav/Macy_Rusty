@@ -292,7 +292,7 @@ impl MacRustApp {
             .frame(
                 egui::Frame::none()
                     .fill(surface)
-                    .stroke(Stroke::new(1.0, border))
+                    .stroke(Stroke::new(1.0_f32, border))
                     .inner_margin(Margin::symmetric(12.0, 0.0)),
             )
             .show(ctx, |ui| {
@@ -504,7 +504,10 @@ impl MacRustApp {
                 .with_always_on_top()
                 .with_taskbar(false),
             |ctx, class| {
-                assert_eq!(class, ViewportClass::Immediate);
+                assert!(
+                    matches!(class, ViewportClass::Immediate),
+                    "This backend does not support immediate viewports"
+                );
                 self.apply_theme(ctx);
 
                 egui::CentralPanel::default()
@@ -522,7 +525,7 @@ impl MacRustApp {
                         ui.painter().rect_stroke(
                             bar_rect,
                             Rounding::same(22.0),
-                            Stroke::new(1.0, border),
+                            Stroke::new(1.0_f32, border),
                         );
 
                         let pointer_pos = ui.input(|i| i.pointer.hover_pos());
@@ -654,14 +657,17 @@ impl MacRustApp {
                 .with_always_on_top()
                 .with_taskbar(false),
             |ctx, class| {
-                assert_eq!(class, ViewportClass::Immediate);
+                assert!(
+                    matches!(class, ViewportClass::Immediate),
+                    "This backend does not support immediate viewports"
+                );
                 self.apply_theme(ctx);
 
                 egui::CentralPanel::default()
                     .frame(
                         egui::Frame::none()
                             .fill(surface)
-                            .stroke(Stroke::new(1.0, border))
+                            .stroke(Stroke::new(1.0_f32, border))
                             .rounding(Rounding::same(16.0))
                             .inner_margin(Margin::same(12.0)),
                     )
@@ -773,14 +779,17 @@ impl MacRustApp {
                 .with_always_on_top()
                 .with_taskbar(false),
             |ctx, class| {
-                assert_eq!(class, ViewportClass::Immediate);
+                assert!(
+                    matches!(class, ViewportClass::Immediate),
+                    "This backend does not support immediate viewports"
+                );
                 self.apply_theme(ctx);
 
                 egui::CentralPanel::default()
                     .frame(
                         egui::Frame::none()
                             .fill(surface)
-                            .stroke(Stroke::new(1.0, border))
+                            .stroke(Stroke::new(1.0_f32, border))
                             .rounding(Rounding::same(16.0))
                             .inner_margin(Margin::same(14.0)),
                     )
